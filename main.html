@@ -1,0 +1,61 @@
+<head>
+  <title>Mergerware Todo</title>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Mergerware Todo</h1>
+      <p class="subtitle">Task categories + drag-and-drop reordering with Meteor Blaze</p>
+    </header>
+
+    <section class="workspace">
+      <form class="new-task" autocomplete="off">
+        <input type="text" name="text" placeholder="Add a new task" />
+        <select name="category">
+          {{#each categories}}
+            <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="controls">
+        <label>
+          <input type="checkbox" class="hide-completed" /> Hide completed
+        </label>
+        <label>
+          Category:
+          <select class="category-filter">
+            <option value="All">All</option>
+            {{#each categories}}
+              <option value="{{this}}">{{this}}</option>
+            {{/each}}
+          </select>
+        </label>
+      </div>
+
+      <div class="status-bar">
+        <span>{{incompleteCount}} active task{{#if plural}}s{{/if}}</span>
+      </div>
+
+      <ul class="tasks">
+        {{#each tasks}}
+          {{> task}}
+        {{/each}}
+      </ul>
+    </section>
+  </div>
+</body>
+
+<template name="task">
+  <li class="task {{categoryClass}}" draggable="true" data-id="{{_id}}">
+    <span class="drag-handle" title="Drag to reorder">☰</span>
+    <label class="task-checkbox">
+      <input type="checkbox" class="toggle-checked" checked="{{checked}}" />
+      <span class="task-text">{{text}}</span>
+    </label>
+    <span class="task-category">{{category}}</span>
+    <button class="delete" title="Delete task">×</button>
+  </li>
+</template>
